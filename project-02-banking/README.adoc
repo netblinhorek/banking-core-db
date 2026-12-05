@@ -1,0 +1,96 @@
+= Проект 2: «Т-Банк: переводы»
+:toc:
+:source-highlighter: highlight.js
+
+Файл собирается из ваших решений: заполняйте файлы в папках `1_queries` … `4_views`.
+Задание целиком — в PROJECT.md (та же версия для печати — PROJECT.pdf).
+
+== Блок 1. Запросы (50 баллов)
+
+=== q01_idle_clients.sql
+
+[source,sql]
+----
+include::1_queries/q01_idle_clients.sql[]
+----
+
+=== q02_branch_avg_transfer.sql
+
+[source,sql]
+----
+include::1_queries/q02_branch_avg_transfer.sql[]
+----
+
+=== q03_top_senders.sql
+
+[source,sql]
+----
+include::1_queries/q03_top_senders.sql[]
+----
+
+=== q04_deposit_only.sql
+
+[source,sql]
+----
+include::1_queries/q04_deposit_only.sql[]
+----
+
+== Блок 2. Транзакции (90 баллов)
+
+=== p01_transfer.sql
+
+[source,sql]
+----
+include::2_tx/p01_transfer.sql[]
+----
+
+=== p02_accrue_interest.sql
+
+[source,sql]
+----
+include::2_tx/p02_accrue_interest.sql[]
+----
+
+=== t03_report.sql
+
+[source,sql]
+----
+include::2_tx/t03_report.sql[]
+----
+
+=== t03_answer.md
+
+include::2_tx/t03_answer.md[]
+
+== Блок 3. Индексы и EXPLAIN (75 баллов)
+
+=== indexes.sql
+
+[source,sql]
+----
+include::3_indexes/indexes.sql[]
+----
+
+=== explain.md
+
+include::3_indexes/explain.md[]
+
+== Блок 4. Представления (35 баллов)
+
+=== v01_statement.sql
+
+[source,sql]
+----
+include::4_views/v01_statement.sql[]
+----
+
+=== v02_branch_daily.sql
+
+[source,sql]
+----
+include::4_views/v02_branch_daily.sql[]
+----
+
+=== answers.md
+
+include::4_views/answers.md[]

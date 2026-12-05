@@ -1,0 +1,126 @@
+{
+  "today": "2026-12-01",
+  "run_order": [
+    "0_db/schema.sql",
+    "0_db/data.sql",
+    "1_queries/q01_idle_clients.sql",
+    "1_queries/q02_branch_avg_transfer.sql",
+    "1_queries/q03_top_senders.sql",
+    "1_queries/q04_deposit_only.sql",
+    "2_tx/p01_transfer.sql",
+    "2_tx/p02_accrue_interest.sql",
+    "2_tx/t03_report.sql",
+    "3_indexes/indexes.sql",
+    "4_views/v01_statement.sql",
+    "4_views/v02_branch_daily.sql"
+  ],
+  "answers": [
+    "2_tx/t03_answer.md",
+    "3_indexes/explain.md",
+    "4_views/answers.md"
+  ],
+  "queries": {
+    "q01": {
+      "file": "1_queries/q01_idle_clients.sql",
+      "columns": [
+        "client_id",
+        "full_name",
+        "accounts_count"
+      ],
+      "order_by": [
+        "client_id"
+      ]
+    },
+    "q02": {
+      "file": "1_queries/q02_branch_avg_transfer.sql",
+      "columns": [
+        "branch_code",
+        "avg_transfer",
+        "turnover_share"
+      ],
+      "order_by": [
+        "avg_transfer DESC",
+        "branch_code"
+      ]
+    },
+    "q03": {
+      "file": "1_queries/q03_top_senders.sql",
+      "columns": [
+        "branch_code",
+        "client_id",
+        "total_sent",
+        "rank"
+      ],
+      "order_by": [
+        "branch_code",
+        "rank",
+        "client_id"
+      ]
+    },
+    "q04": {
+      "file": "1_queries/q04_deposit_only.sql",
+      "columns": [
+        "client_id",
+        "full_name"
+      ],
+      "order_by": [
+        "client_id"
+      ]
+    }
+  },
+  "procedures": {
+    "transfer": {
+      "file": "2_tx/p01_transfer.sql",
+      "call_example": "CALL transfer('40817810000000000001', '40817810000000000002', 100.00)"
+    },
+    "accrue_interest": {
+      "file": "2_tx/p02_accrue_interest.sql",
+      "call_example": "CALL accrue_interest(DATE '2026-11-30')"
+    }
+  },
+  "errcodes": {
+    "BA001": "сумма <= 0 или перевод на тот же счёт",
+    "BA002": "счёт не найден или закрыт",
+    "BA003": "недостаточно средств"
+  },
+  "indexes": {
+    "file": "3_indexes/indexes.sql",
+    "max": 4,
+    "slow_queries": "3_indexes/slow_queries.sql"
+  },
+  "views": {
+    "v01": {
+      "file": "4_views/v01_statement.sql",
+      "name": "account_statement",
+      "columns": [
+        "account_number",
+        "created_at",
+        "kind",
+        "signed_amount",
+        "balance_after"
+      ],
+      "materialized": false
+    },
+    "v02": {
+      "file": "4_views/v02_branch_daily.sql",
+      "name": "branch_daily_summary",
+      "columns": [
+        "branch_code",
+        "day",
+        "operations_count",
+        "turnover"
+      ],
+      "materialized": true
+    }
+  },
+  "forbidden": [
+    "CURRENT_DATE",
+    "NOW",
+    "CURRENT_TIMESTAMP"
+  ],
+  "forbidden_dirs": [
+    "1_queries",
+    "3_indexes",
+    "4_views"
+  ]
+}
